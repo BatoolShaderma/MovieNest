@@ -1,0 +1,703 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0f0f0f;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* ======================================= */
+/* NAVIGATION */
+nav {
+    background-color: #1a1a1a;
+    padding: 5px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid #ff7b00;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #ff7b00;
+}
+
+.logo img {
+    width: 100px;
+    height: 70px;
+    border-radius: 60%;
+    display: block;
+}
+
+.logo span {
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-content: flex-start;
+    list-style: none;
+    gap: 30px;
+    font-weight: bold;
+}
+
+.nav-links a {
+    color: #ff7b00;
+    text-decoration: none;
+    font-size: 20px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #fff;
+}
+
+/* ======================================= */
+/* LOGIN AREA */
+.login-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sign-in, .sign-up {
+    background-color: #ff7b00;
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.sign-in:hover, .sign-up:hover {
+    background-color: #1a1a1a;
+    color: #ff7b00;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+#welcomeBox {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+#logoutBtn {
+    background-color: #ff7b00;
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#logoutBtn:hover {
+    color: #ff7b00;
+    background: #ffffff;
+}
+
+/* Switch text between modals */
+.switch-text {
+    text-align: center;
+    margin-top: 15px;
+    color: #aaa;
+    font-size: 14px;
+}
+
+.switch-text a {
+    color: #ff7b00;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.switch-text a:hover {
+    text-decoration: underline;
+}
+
+/* ======================================= */
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: #1a1a1a;
+    width: 90%;
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 10px;
+    position: relative;
+    border: 1px solid #333;
+}
+
+/* Movie modal is wider */
+#movieModal .modal-content {
+    max-width: 700px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    color: #888;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.modal-close:hover {
+    color: #ff7b00;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+    color: #ff7b00;
+    text-align: center;
+}
+
+/* ======================================= */
+/* FORM */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ccc;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #444;
+    border-radius: 5px;
+    background-color: #2a2a2a;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #ff7b00;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background-color: #ff7b00;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #ff7b00;
+    color: #ffffff;
+}
+
+/* ======================================= */
+/* COVER SLIDER */
+.cover-slider {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    z-index: 1;
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 2;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Dark Overlay */
+.slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+/* Video Slide */
+.video-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.video-slide video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Slide Content (Text) */
+.slide-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    z-index: 2;
+}
+
+.slide-content h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.slide-content p {
+    font-size: 20px;
+    margin-bottom: 25px;
+    color: #cccccc;
+}
+
+/* Button */
+.btn {
+    background-color: #ff7b00;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #ff7b00;
+}
+
+/* Arrows */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 10;
+    transition: color 0.3s;
+}
+
+.arrow:hover {
+    color: #ff7b00;
+}
+
+.arrow.prev {
+    left: 20px;
+}
+
+.arrow.next {
+    right: 20px;
+}
+
+/* Dots */
+.dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.dot.active {
+    background: #ff7b00;
+}
+
+.dot:hover {
+    background: white;
+}
+
+/* ======================================= */
+/* SEARCH BAR */
+.search-section {
+    padding: 30px;
+    text-align: center;
+    background-color: #1a1a1a;
+}
+
+.search-box {
+    width: 60%;
+    max-width: 600px;
+    padding: 12px 20px;
+    font-size: 16px;
+    border: 2px solid #333;
+    border-radius: 30px;
+    background-color: #2a2a2a;
+    color: white;
+    outline: none;
+}
+
+.search-box:focus {
+    border-color: #ff7b00;
+}
+
+/* ======================================= */
+/* CATEGORIES */
+.categories {
+    padding: 20px 30px;
+    background-color: #1a1a1a;
+}
+
+.category-list {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.category-btn {
+    background-color: #2a2a2a;
+    color: white;
+    border: 1px solid #444;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background-color: #ff7b00;
+    border-color: #ff7b00;
+}
+
+/* ======================================= */
+/* MOVIE GRID */
+.movies-section {
+    padding: 40px 30px;
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 25px;
+    border-left: 4px solid #ff7b00;
+    padding-left: 15px;
+}
+
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 25px;
+}
+
+.movie-card {
+    background-color: #1a1a1a;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px #ff7b00;
+}
+
+.movie-poster {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.movie-info {
+    padding: 15px;
+}
+
+.movie-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.movie-meta {
+    display: flex;
+    justify-content: space-between;
+    color: #888;
+    font-size: 14px;
+}
+
+.rating {
+    color: #ff7b00;
+}
+
+/* ======================================= */
+/* MOVIE MODAL BODY */
+.modal-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 10px 10px 0 0;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.modal-details {
+    padding: 25px;
+}
+
+.modal-title {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.modal-meta {
+    color: #888;
+    margin-bottom: 15px;
+}
+
+.modal-description {
+    color: #ccc;
+    line-height: 1.8;
+}
+
+/* ======================================= */
+/* BOOKING SECTION */
+.booking-section {
+    padding: 40px 30px;
+    background-color: #1a1a1a;
+    min-height: 70vh;
+}
+
+.booking-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.booking-form {
+    background-color: #2a2a2a;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #444;
+}
+
+.booking-form .form-group {
+    margin-bottom: 20px;
+}
+
+.booking-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ccc;
+    font-size: 14px;
+}
+
+.booking-form select,
+.booking-form input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #444;
+    border-radius: 5px;
+    background-color: #1a1a1a;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.booking-form select:focus,
+.booking-form input:focus {
+    border-color: #ff7b00;
+}
+
+.booking-form .btn-submit {
+    width: 100%;
+    padding: 12px;
+    background-color: #ff7b00;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.booking-form .btn-submit:hover {
+    background-color: #ff7b00;
+}
+
+/* ======================================= */
+/* TOP RATED */
+.rank-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: linear-gradient(100deg, #ff7b00, #ff9500);
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    z-index: 5;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.poster-container {
+    position: relative;
+}
+
+/* Special styling for #1 */
+.rank-badge:first-of-type,
+.movie-card:first-child .rank-badge {
+    background: linear-gradient(135deg, #ff7b00, #ffaa00);
+    color: #000;
+    font-size: 16px;
+    padding: 6px 14px;
+}
+
+/* ======================================= */
+/* FOOTER */
+footer {
+    background-color: #1a1a1a;
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+    border-top: 1px solid #333;
+}
+
+footer p {
+    color: #888;
+}
+
+/* ======================================= */
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .cover-slider {
+        height: 400px;
+    }
+
+    .slide-content h1 {
+        font-size: 32px;
+    }
+
+    .slide-content p {
+        font-size: 16px;
+    }
+
+    .arrow {
+        padding: 10px 15px;
+        font-size: 18px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .search-box {
+        width: 90%;
+    }
+
+    .movies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+
+    .login-area {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .sign-in, .sign-up {
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+}
